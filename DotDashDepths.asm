@@ -2,8 +2,10 @@
 INCLUDE Irvine32.inc
 
 FRAME_MS    = 50
+KEY_ESC     = 27
 
 .data
+quitFlag    DWORD 0
 oldColor    DWORD ?
 cursorInfo  CONSOLE_CURSOR_INFO <25, 0>
 
@@ -18,6 +20,9 @@ main PROC
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
 
 GameLoop:
+    call HandleInput
+    cmp  quitFlag, 1
+    je   Quit
     mov  eax, FRAME_MS
     call Delay
     jmp  GameLoop
@@ -31,5 +36,17 @@ Quit:
     call Clrscr
     exit
 main ENDP
+HandleInput PROC USES eax
+NextKey:
+    call ReadKey
+    jz   Done
+    .IF al == KEY_ESC
+        mov  quitFlag, 1
+    .ENDIF
+    jmp  NextKey
+Done:
+    ret
+HandleInput ENDP
+
 
 END main
