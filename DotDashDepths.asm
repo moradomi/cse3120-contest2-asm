@@ -1,6 +1,8 @@
 ; DotDashDepths.asm - Morse code submarine game (Irvine32)
 INCLUDE Irvine32.inc
 
+FRAME_MS    = 50
+
 .data
 oldColor    DWORD ?
 cursorInfo  CONSOLE_CURSOR_INFO <25, 0>
@@ -14,6 +16,12 @@ main PROC
     call SetTextColor
     INVOKE GetStdHandle, STD_OUTPUT_HANDLE
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
+
+GameLoop:
+    mov  eax, FRAME_MS
+    call Delay
+    jmp  GameLoop
+
 Quit:
     mov  cursorInfo.bVisible, 1
     INVOKE GetStdHandle, STD_OUTPUT_HANDLE
