@@ -25,6 +25,9 @@ main PROC
     INVOKE GetStdHandle, STD_OUTPUT_HANDLE
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
 
+NewGame:
+    call Clrscr
+
 GameLoop:
     call HandleInput
     cmp  quitFlag, 1
@@ -57,6 +60,7 @@ HandleInput ENDP
 
 
 DrawFrame PROC USES eax ecx edx
+
     mov  dh, FIELD_TOP - 1
     mov  dl, 0
     call Gotoxy
@@ -80,6 +84,9 @@ RowLoop:
     call Gotoxy
     mov  edx, OFFSET borderLine
     call WriteString
+    mov  dh, FIELD_TOP + FIELD_H + 8
+    mov  dl, 0
+    call Gotoxy
     ret
 DrawFrame ENDP
 
