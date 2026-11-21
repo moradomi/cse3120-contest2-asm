@@ -1,6 +1,9 @@
 ; DotDashDepths.asm - Morse code submarine game (Irvine32)
 INCLUDE Irvine32.inc
 
+FIELD_W     = 60
+FIELD_H     = 13
+FIELD_TOP   = 2
 FRAME_MS    = 50
 KEY_ESC     = 27
 
@@ -8,6 +11,9 @@ KEY_ESC     = 27
 quitFlag    DWORD 0
 oldColor    DWORD ?
 cursorInfo  CONSOLE_CURSOR_INFO <25, 0>
+
+rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
+borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
 
 .code
 main PROC
@@ -23,6 +29,7 @@ GameLoop:
     call HandleInput
     cmp  quitFlag, 1
     je   Quit
+    call DrawFrame
     mov  eax, FRAME_MS
     call Delay
     jmp  GameLoop
@@ -48,5 +55,14 @@ Done:
     ret
 HandleInput ENDP
 
+
+DrawFrame PROC USES eax ecx edx
+    mov  dh, FIELD_TOP - 1
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET borderLine
+    call WriteString
+    ret
+DrawFrame ENDP
 
 END main
