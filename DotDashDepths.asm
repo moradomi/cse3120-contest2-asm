@@ -62,6 +62,24 @@ DrawFrame PROC USES eax ecx edx
     call Gotoxy
     mov  edx, OFFSET borderLine
     call WriteString
+
+    mov  ecx, 0
+RowLoop:
+    mov  dh, cl
+    add  dh, FIELD_TOP
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET rowBuf
+    call WriteString
+    inc  ecx
+    cmp  ecx, FIELD_H
+    jl   RowLoop
+
+    mov  dh, FIELD_TOP + FIELD_H
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET borderLine
+    call WriteString
     ret
 DrawFrame ENDP
 
