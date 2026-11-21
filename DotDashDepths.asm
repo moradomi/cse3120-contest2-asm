@@ -13,6 +13,7 @@ oldColor    DWORD ?
 cursorInfo  CONSOLE_CURSOR_INFO <25, 0>
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
+waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
 
 .code
@@ -74,6 +75,9 @@ RowLoop:
     mov  dl, 0
     call Gotoxy
     mov  edx, OFFSET rowBuf
+    .IF ecx == 0
+        mov  edx, OFFSET waveLine
+    .ENDIF
     call WriteString
     inc  ecx
     cmp  ecx, FIELD_H
