@@ -17,6 +17,8 @@ rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
 subTop      BYTE "  __|__", 0
+subMid      BYTE " (o o o)>", 0
+subBot      BYTE "  \___/", 0
 
 .code
 main PROC
@@ -103,6 +105,16 @@ DrawSub PROC USES edx
     mov  dl, 1
     call Gotoxy
     mov  edx, OFFSET subTop
+    call WriteString
+    mov  dh, FIELD_TOP + LANE_ROW + 1
+    mov  dl, 1
+    call Gotoxy
+    mov  edx, OFFSET subMid
+    call WriteString
+    mov  dh, FIELD_TOP + LANE_ROW + 2
+    mov  dl, 1
+    call Gotoxy
+    mov  edx, OFFSET subBot
     call WriteString
     ret
 DrawSub ENDP
