@@ -6,6 +6,7 @@ FIELD_H     = 13
 FIELD_TOP   = 2
 FRAME_MS    = 50
 KEY_ESC     = 27
+LANE_ROW    = 5
 
 .data
 quitFlag    DWORD 0
@@ -15,6 +16,7 @@ cursorInfo  CONSOLE_CURSOR_INFO <25, 0>
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
+subTop      BYTE "  __|__", 0
 
 .code
 main PROC
@@ -88,10 +90,21 @@ RowLoop:
     call Gotoxy
     mov  edx, OFFSET borderLine
     call WriteString
+
+    call DrawSub
     mov  dh, FIELD_TOP + FIELD_H + 8
     mov  dl, 0
     call Gotoxy
     ret
 DrawFrame ENDP
+
+DrawSub PROC USES edx
+    mov  dh, FIELD_TOP + LANE_ROW
+    mov  dl, 1
+    call Gotoxy
+    mov  edx, OFFSET subTop
+    call WriteString
+    ret
+DrawSub ENDP
 
 END main
