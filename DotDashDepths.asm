@@ -6,12 +6,17 @@ FIELD_H     = 13
 FIELD_TOP   = 2
 FRAME_MS    = 50
 KEY_ESC     = 27
+NUM_LANES   = 3
 LANE_ROW    = 5
+SPAWN_GAP   = 20
+NUM_LETTERS = 26
 
 .data
 quitFlag    DWORD 0
 oldColor    DWORD ?
 cursorInfo  CONSOLE_CURSOR_INFO <25, 0>
+torpX       SDWORD NUM_LANES DUP(?)
+torpLetter  DWORD NUM_LANES DUP(?)
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
@@ -51,6 +56,17 @@ Quit:
     call Clrscr
     exit
 main ENDP
+
+SpawnTorp PROC USES eax
+    mov  eax, SPAWN_GAP
+    call RandomRange
+    add  eax, FIELD_W
+    mov  torpX[esi], eax
+    mov  eax, NUM_LETTERS
+    call RandomRange
+    mov  torpLetter[esi], eax
+    ret
+SpawnTorp ENDP
 HandleInput PROC USES eax
 NextKey:
     call ReadKey
