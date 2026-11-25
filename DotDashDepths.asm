@@ -34,9 +34,11 @@ main PROC
     call SetTextColor
     INVOKE GetStdHandle, STD_OUTPUT_HANDLE
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
+    call Randomize
 
 NewGame:
     call Clrscr
+    call ResetGame
 
 GameLoop:
     call HandleInput
@@ -56,6 +58,19 @@ Quit:
     call Clrscr
     exit
 main ENDP
+
+ResetGame PROC USES eax ebx esi
+    mov  esi, 0
+    mov  ebx, 0
+LaneLoop:
+    call SpawnTorp
+    add  torpX[esi], ebx
+    add  ebx, SPAWN_GAP
+    add  esi, TYPE torpX
+    cmp  esi, SIZEOF torpX
+    jl   LaneLoop
+    ret
+ResetGame ENDP
 
 SpawnTorp PROC USES eax
     mov  eax, SPAWN_GAP
