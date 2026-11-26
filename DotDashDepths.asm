@@ -113,6 +113,19 @@ BuildRow PROC USES eax ebx ecx edx esi edi
     mov  edx, torpLetter[esi]
     add  dl, 'A'
     mov  torpSprite + 2, dl
+    mov  ecx, 0
+CharLoop:
+    cmp  ebx, 0
+    jl   NextChar
+    cmp  ebx, FIELD_W
+    jge  NextChar
+    mov  al, torpSprite[ecx]
+    mov  rowBuf[ebx + 1], al
+NextChar:
+    inc  ebx
+    inc  ecx
+    cmp  ecx, 3
+    jl   CharLoop
 Done:
     ret
 BuildRow ENDP
