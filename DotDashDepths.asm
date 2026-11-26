@@ -95,6 +95,18 @@ Done:
 HandleInput ENDP
 
 
+BuildRow PROC USES eax ebx ecx edx esi edi
+    mov  edi, OFFSET rowBuf + 1
+    push ecx
+    mov  ecx, FIELD_W
+    mov  al, ' '
+    cld
+    rep  stosb
+    pop  ecx
+Done:
+    ret
+BuildRow ENDP
+
 DrawFrame PROC USES eax ecx edx
 
     mov  dh, FIELD_TOP - 1
@@ -105,6 +117,7 @@ DrawFrame PROC USES eax ecx edx
 
     mov  ecx, 0
 RowLoop:
+    call BuildRow
     mov  dh, cl
     add  dh, FIELD_TOP
     mov  dl, 0
