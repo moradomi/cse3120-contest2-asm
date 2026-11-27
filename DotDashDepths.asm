@@ -8,6 +8,7 @@ FRAME_MS    = 50
 KEY_ESC     = 27
 NUM_LANES   = 3
 LANE_ROW    = 5
+HIT_X       = 9
 SPAWN_GAP   = 20
 NUM_LETTERS = 26
 START_DELAY = 6
@@ -96,6 +97,16 @@ UpdateTorps PROC USES eax esi
     cmp  eax, moveDelay
     jl   Done
     mov  moveTimer, 0
+    mov  esi, 0
+LaneLoop:
+    dec  torpX[esi]
+    cmp  torpX[esi], HIT_X
+    jg   NextLane
+    call SpawnTorp
+NextLane:
+    add  esi, TYPE torpX
+    cmp  esi, SIZEOF torpX
+    jl   LaneLoop
 Done:
     ret
 UpdateTorps ENDP
