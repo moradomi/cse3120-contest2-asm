@@ -5,6 +5,9 @@ titleMsg  BYTE "Dot Dash Depths", 0
 startMsg  BYTE "Press any key to start", 0
 sendMsg   BYTE "Send the code for: ", 0
 letter    DWORD ?
+inputBuf  BYTE 6 DUP(0)
+hitMsg    BYTE "Hit!", 0
+missMsg   BYTE "Miss!", 0
 morseTable BYTE ".-",0,0,0, "-...",0, "-.-.",0, "-..",0,0, ".",0,0,0,0
            BYTE "..-.",0, "--.",0,0, "....",0, "..",0,0,0, ".---",0
            BYTE "-.-",0,0, ".-..",0, "--",0,0,0, "-.",0,0,0, "---",0,0
@@ -30,6 +33,21 @@ main PROC
     mov  letter, eax
     add  al, 'A'
     call WriteChar
+    call Crlf
+    mov  edx, OFFSET inputBuf
+    mov  ecx, SIZEOF inputBuf
+    call ReadString
+    mov  esi, letter
+    imul esi, 5
+    add  esi, OFFSET morseTable
+    INVOKE Str_compare, ADDR inputBuf, esi
+    jne  Miss
+    mov  edx, OFFSET hitMsg
+    jmp  Show
+Miss:
+    mov  edx, OFFSET missMsg
+Show:
+    call WriteString
     call Crlf
     call WaitMsg
     exit
