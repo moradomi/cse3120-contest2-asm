@@ -11,6 +11,7 @@ LANE_ROW    = 5
 HIT_X       = 9
 SPAWN_GAP   = 20
 NUM_LETTERS = 26
+START_HULL  = 3
 START_DELAY = 6
 
 .data
@@ -21,6 +22,7 @@ torpX       SDWORD NUM_LANES DUP(?)
 torpLetter  DWORD NUM_LANES DUP(?)
 moveTimer   DWORD ?
 moveDelay   DWORD ?
+hull        DWORD ?
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
@@ -51,9 +53,13 @@ GameLoop:
     je   Quit
     call UpdateTorps
     call DrawFrame
+    cmp  hull, 0
+    je   GameOver
     mov  eax, FRAME_MS
     call Delay
     jmp  GameLoop
+
+GameOver:
 
 Quit:
     mov  cursorInfo.bVisible, 1
@@ -68,6 +74,7 @@ main ENDP
 ResetGame PROC USES eax ebx esi
     mov  moveTimer, 0
     mov  moveDelay, START_DELAY
+    mov  hull, START_HULL
     mov  esi, 0
     mov  ebx, 0
 LaneLoop:
@@ -102,6 +109,9 @@ LaneLoop:
     dec  torpX[esi]
     cmp  torpX[esi], HIT_X
     jg   NextLane
+    .IF hull > 0
+        dec  hull
+    .ENDIF
     call SpawnTorp
 NextLane:
     add  esi, TYPE torpX
