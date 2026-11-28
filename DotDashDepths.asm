@@ -23,6 +23,8 @@ torpLetter  DWORD NUM_LANES DUP(?)
 moveTimer   DWORD ?
 moveDelay   DWORD ?
 hull        DWORD ?
+score       DWORD ?
+bestScore   DWORD 0
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
@@ -31,6 +33,9 @@ torpSprite  BYTE "<=?", 0
 subTop      BYTE "  __|__", 0
 subMid      BYTE " (o o o)>", 0
 subBot      BYTE "  \___/", 0
+hullMsg     BYTE "Hull: ", 0
+scoreMsg    BYTE "   Score: ", 0
+bestMsg     BYTE "   Best: ", 0
 
 .code
 main PROC
@@ -169,6 +174,21 @@ Done:
 BuildRow ENDP
 
 DrawFrame PROC USES eax ecx edx
+    mov  dh, 0
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET hullMsg
+    call WriteString
+    mov  eax, hull
+    call WriteDec
+    mov  edx, OFFSET scoreMsg
+    call WriteString
+    mov  eax, score
+    call WriteDec
+    mov  edx, OFFSET bestMsg
+    call WriteString
+    mov  eax, bestScore
+    call WriteDec
 
     mov  dh, FIELD_TOP - 1
     mov  dl, 0
