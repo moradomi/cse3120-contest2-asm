@@ -138,7 +138,19 @@ NextKey:
         mov  quitFlag, 1
     .ELSEIF al == '.'
         call AddSymbol
+    .ELSEIF al == 'j'
+        mov  al, '.'
+        call AddSymbol
+    .ELSEIF al == 'J'
+        mov  al, '.'
+        call AddSymbol
     .ELSEIF al == '-'
+        call AddSymbol
+    .ELSEIF al == 'k'
+        mov  al, '-'
+        call AddSymbol
+    .ELSEIF al == 'K'
+        mov  al, '-'
         call AddSymbol
     .ENDIF
     jmp  NextKey
