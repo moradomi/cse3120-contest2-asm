@@ -11,6 +11,8 @@ LANE_ROW    = 5
 HIT_X       = 9
 SPAWN_GAP   = 20
 NUM_LETTERS = 26
+CODE_LEN    = 5
+MAX_SYMS    = 4
 START_HULL  = 3
 START_DELAY = 6
 
@@ -25,6 +27,8 @@ moveDelay   DWORD ?
 hull        DWORD ?
 score       DWORD ?
 bestScore   DWORD 0
+symCount    DWORD ?
+codeBuf     BYTE CODE_LEN DUP(0)
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
@@ -132,11 +136,25 @@ NextKey:
     jz   Done
     .IF al == KEY_ESC
         mov  quitFlag, 1
+    .ELSEIF al == '.'
+        call AddSymbol
+    .ELSEIF al == '-'
+        call AddSymbol
     .ENDIF
     jmp  NextKey
 Done:
     ret
 HandleInput ENDP
+
+AddSymbol PROC USES ebx
+    mov  ebx, symCount
+    cmp  ebx, MAX_SYMS
+    jge  Full
+    mov  codeBuf[ebx], al
+    inc  symCount
+Full:
+    ret
+AddSymbol ENDP
 
 
 BuildRow PROC USES eax ebx ecx edx esi edi
