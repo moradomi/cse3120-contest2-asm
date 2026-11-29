@@ -2,7 +2,7 @@ INCLUDE Irvine32.inc
 
 .data
 titleMsg  BYTE "Dot Dash Depths", 0
-startMsg  BYTE "Press any key to start", 0
+startMsg  BYTE "Press any key to start. Press ENTER with no code to quit.", 0
 sendMsg   BYTE "Send the code for: ", 0
 letter    DWORD ?
 inputBuf  BYTE 6 DUP(0)
@@ -26,6 +26,7 @@ main PROC
     call ReadChar
     call Crlf
     call Randomize
+NextLetter:
     mov  edx, OFFSET sendMsg
     call WriteString
     mov  eax, 26
@@ -37,6 +38,8 @@ main PROC
     mov  edx, OFFSET inputBuf
     mov  ecx, SIZEOF inputBuf
     call ReadString
+    cmp  eax, 0
+    je   Quit
     mov  esi, letter
     imul esi, 5
     add  esi, OFFSET morseTable
@@ -49,7 +52,8 @@ Miss:
 Show:
     call WriteString
     call Crlf
-    call WaitMsg
+    jmp  NextLetter
+Quit:
     exit
 main ENDP
 
