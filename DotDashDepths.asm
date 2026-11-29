@@ -6,6 +6,7 @@ FIELD_H     = 13
 FIELD_TOP   = 2
 FRAME_MS    = 50
 KEY_ESC     = 27
+KEY_BACK    = 8
 NUM_LANES   = 3
 LANE_ROW    = 5
 HIT_X       = 9
@@ -84,6 +85,7 @@ ResetGame PROC USES eax ebx esi
     mov  moveTimer, 0
     mov  moveDelay, START_DELAY
     mov  hull, START_HULL
+    call ClearCode
     mov  esi, 0
     mov  ebx, 0
 LaneLoop:
@@ -152,6 +154,8 @@ NextKey:
     .ELSEIF al == 'K'
         mov  al, '-'
         call AddSymbol
+    .ELSEIF al == KEY_BACK
+        call ClearCode
     .ENDIF
     jmp  NextKey
 Done:
@@ -167,6 +171,16 @@ AddSymbol PROC USES ebx
 Full:
     ret
 AddSymbol ENDP
+
+ClearCode PROC USES eax ecx edi
+    mov  edi, OFFSET codeBuf
+    mov  ecx, CODE_LEN
+    mov  al, 0
+    cld
+    rep  stosb
+    mov  symCount, 0
+    ret
+ClearCode ENDP
 
 
 BuildRow PROC USES eax ebx ecx edx esi edi
