@@ -189,6 +189,26 @@ ClearCode PROC USES eax ecx edi
     ret
 ClearCode ENDP
 
+LookupCode PROC USES ecx esi edi
+    mov  eax, 0
+    mov  esi, OFFSET morseTable
+NextEntry:
+    push esi
+    mov  edi, OFFSET codeBuf
+    mov  ecx, CODE_LEN
+    cld
+    repe cmpsb
+    pop  esi
+    je   Found
+    add  esi, CODE_LEN
+    inc  eax
+    cmp  eax, NUM_LETTERS
+    jl   NextEntry
+    mov  eax, -1
+Found:
+    ret
+LookupCode ENDP
+
 
 BuildRow PROC USES eax ebx ecx edx esi edi
     mov  edi, OFFSET rowBuf + 1
