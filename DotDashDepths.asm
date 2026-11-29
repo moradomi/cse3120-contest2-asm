@@ -31,6 +31,13 @@ bestScore   DWORD 0
 symCount    DWORD ?
 codeBuf     BYTE CODE_LEN DUP(0)
 
+morseTable  BYTE ".-",0,0,0,  "-...",0,  "-.-.",0,  "-..",0,0,  ".",0,0,0,0
+            BYTE "..-.",0,  "--.",0,0,  "....",0,  "..",0,0,0,  ".---",0
+            BYTE "-.-",0,0,  ".-..",0,  "--",0,0,0,  "-.",0,0,0,  "---",0,0
+            BYTE ".--.",0,  "--.-",0,  ".-.",0,0,  "...",0,0,  "-",0,0,0,0
+            BYTE "..-",0,0,  "...-",0,  ".--",0,0,  "-..-",0,  "-.--",0
+            BYTE "--..",0
+
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
