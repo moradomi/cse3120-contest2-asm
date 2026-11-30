@@ -6,6 +6,8 @@ FIELD_H     = 13
 FIELD_TOP   = 2
 FRAME_MS    = 50
 KEY_ESC     = 27
+KEY_SPACE   = 32
+KEY_ENTER   = 13
 KEY_BACK    = 8
 NUM_LANES   = 3
 LANE_ROW    = 5
@@ -161,6 +163,10 @@ NextKey:
     .ELSEIF al == 'K'
         mov  al, '-'
         call AddSymbol
+    .ELSEIF al == KEY_SPACE
+        call FireCode
+    .ELSEIF al == KEY_ENTER
+        call FireCode
     .ELSEIF al == KEY_BACK
         call ClearCode
     .ENDIF
@@ -208,6 +214,12 @@ NextEntry:
 Found:
     ret
 LookupCode ENDP
+
+FireCode PROC USES eax ebx ecx esi
+    call LookupCode
+    call ClearCode
+    ret
+FireCode ENDP
 
 
 BuildRow PROC USES eax ebx ecx edx esi edi
