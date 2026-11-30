@@ -217,6 +217,20 @@ LookupCode ENDP
 
 FireCode PROC USES eax ebx ecx esi
     call LookupCode
+    mov  ebx, -1
+    mov  ecx, FIELD_W
+    mov  esi, 0
+LaneLoop:
+    cmp  torpLetter[esi], eax
+    jne  NextLane
+    cmp  torpX[esi], ecx
+    jge  NextLane
+    mov  ecx, torpX[esi]
+    mov  ebx, esi
+NextLane:
+    add  esi, TYPE torpX
+    cmp  esi, SIZEOF torpX
+    jl   LaneLoop
     call ClearCode
     ret
 FireCode ENDP
