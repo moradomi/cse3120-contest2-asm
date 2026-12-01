@@ -17,3 +17,10 @@ Every 5 hits the torpedoes speed up. After three hull breaches the sub is lost.
 - BACKSPACE: clear the code
 - ESC: quit
 - R: dive again after the sub is lost
+
+## Build
+
+1. Install Visual Studio with the "Desktop development with C++" workload, which includes MASM.
+2. Put the Irvine32 library in `C:\Irvine`, or edit the paths in `Project.vcxproj`.
+3. Open `Project.sln` and select `Debug` and `Win32`.
+4. Run Build > Build Solution, then Debug > Start Without Debugging.
