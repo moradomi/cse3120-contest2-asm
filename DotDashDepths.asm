@@ -18,6 +18,8 @@ CODE_LEN    = 5
 MAX_SYMS    = 4
 START_HULL  = 3
 START_DELAY = 6
+MIN_DELAY   = 2
+SPEED_STEP  = 5
 
 .data
 quitFlag    DWORD 0
@@ -245,6 +247,7 @@ NextLane:
     mov  esi, ebx
     call SpawnTorp
     inc  score
+    call SpeedUp
     mov  statusPtr, OFFSET hitMsg
     jmp  Done
 Miss:
@@ -254,6 +257,19 @@ Done:
     ret
 FireCode ENDP
 
+SpeedUp PROC USES eax ebx edx
+    mov  eax, score
+    mov  edx, 0
+    mov  ebx, SPEED_STEP
+    div  ebx
+    cmp  edx, 0
+    jne  Done
+    cmp  moveDelay, MIN_DELAY
+    jle  Done
+    dec  moveDelay
+Done:
+    ret
+SpeedUp ENDP
 
 BuildRow PROC USES eax ebx ecx edx esi edi
     mov  edi, OFFSET rowBuf + 1
