@@ -505,6 +505,10 @@ ShowGameOver PROC USES eax edx
     call Gotoxy
     mov  edx, OFFSET againMsg
     call WriteString
+
+    mov  eax, 600
+    call Delay
+
 KeyLoop:
     call WaitKey
     .IF al == 'r'
