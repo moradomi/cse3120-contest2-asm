@@ -62,6 +62,7 @@ chart1      BYTE "A .-   B -... C -.-. D -..  E .    F ..-. G --.  H .... I ..",
 chart2      BYTE "J .--- K -.-  L .-.. M --   N -.   O ---  P .--. Q --.- R .-.", 0
 chart3      BYTE "S ...  T -    U ..-  V ...- W .--  X -..- Y -.-- Z --..", 0
 helpMsg     BYTE ". / J = dot   - / K = dash   SPACE = fire   BKSP = clear   ESC = quit", 0
+titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
 
 .code
 main PROC
@@ -73,6 +74,7 @@ main PROC
     INVOKE GetStdHandle, STD_OUTPUT_HANDLE
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
     call Randomize
+    call ShowTitle
 
 NewGame:
     call Clrscr
@@ -436,5 +438,20 @@ Wait1:
     jz   Wait1
     ret
 WaitKey ENDP
+
+ShowTitle PROC USES eax edx
+    call Clrscr
+    mov  dh, FIELD_TOP + 5
+    mov  dl, 16
+    call Gotoxy
+    mov  edx, OFFSET titleMsg
+    call WriteString
+KeyLoop:
+    call WaitKey
+    .IF al == KEY_SPACE
+        ret
+    .ENDIF
+    jmp  KeyLoop
+ShowTitle ENDP
 
 END main
