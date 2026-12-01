@@ -66,6 +66,7 @@ titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
 introMsg    BYTE "Key the Morse code of a torpedo's letter to sink it", 0
 startMsg    BYTE "Press SPACE to dive, ESC to quit", 0
 overMsg     BYTE "S U B   L O S T", 0
+againMsg    BYTE "R = dive again     ESC = quit", 0
 
 .code
 main PROC
@@ -499,9 +500,19 @@ ShowGameOver PROC USES eax edx
     call WriteString
     mov  eax, bestScore
     call WriteDec
+    mov  dh, FIELD_TOP + 8
+    mov  dl, 16
+    call Gotoxy
+    mov  edx, OFFSET againMsg
+    call WriteString
 KeyLoop:
     call WaitKey
     .IF al == 'r'
+        ret
+    .ELSEIF al == 'R'
+        ret
+    .ELSEIF al == KEY_ESC
+        mov  quitFlag, 1
         ret
     .ENDIF
     jmp  KeyLoop
