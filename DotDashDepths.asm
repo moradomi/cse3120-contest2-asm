@@ -428,4 +428,13 @@ DrawChart PROC USES edx
     ret
 DrawChart ENDP
 
+WaitKey PROC USES ebx edx
+Wait1:
+    mov  eax, 10
+    call Delay
+    call ReadKey
+    jz   Wait1
+    ret
+WaitKey ENDP
+
 END main
