@@ -94,6 +94,7 @@ ResetGame PROC USES eax ebx esi
     mov  moveTimer, 0
     mov  moveDelay, START_DELAY
     mov  hull, START_HULL
+    mov  score, 0
     call ClearCode
     mov  esi, 0
     mov  ebx, 0
@@ -231,6 +232,14 @@ NextLane:
     add  esi, TYPE torpX
     cmp  esi, SIZEOF torpX
     jl   LaneLoop
+    cmp  ebx, -1
+    je   Miss
+    mov  esi, ebx
+    call SpawnTorp
+    inc  score
+    jmp  Done
+Miss:
+Done:
     call ClearCode
     ret
 FireCode ENDP
