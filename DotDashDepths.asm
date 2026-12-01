@@ -58,6 +58,8 @@ blankMsg    BYTE "                ", 0
 hitMsg      BYTE "   DIRECT HIT!  ", 0
 missMsg     BYTE "   NO MATCH     ", 0
 breachMsg   BYTE "   HULL BREACH! ", 0
+chart1      BYTE "A .-   B -... C -.-. D -..  E .    F ..-. G --.  H .... I ..", 0
+chart2      BYTE "J .--- K -.-  L .-.. M --   N -.   O ---  P .--. Q --.- R .-.", 0
 
 .code
 main PROC
@@ -352,6 +354,8 @@ RowLoop:
 
     call DrawSub
     call DrawStatus
+    call DrawChart
+
     mov  dh, FIELD_TOP + FIELD_H + 8
     mov  dl, 0
     call Gotoxy
@@ -397,5 +401,19 @@ SymLoop:
     call WriteString
     ret
 DrawStatus ENDP
+
+DrawChart PROC USES edx
+    mov  dh, FIELD_TOP + FIELD_H + 3
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET chart1
+    call WriteString
+    mov  dh, FIELD_TOP + FIELD_H + 4
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET chart2
+    call WriteString
+    ret
+DrawChart ENDP
 
 END main
