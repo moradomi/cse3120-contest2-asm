@@ -60,6 +60,8 @@ missMsg     BYTE "   NO MATCH     ", 0
 breachMsg   BYTE "   HULL BREACH! ", 0
 chart1      BYTE "A .-   B -... C -.-. D -..  E .    F ..-. G --.  H .... I ..", 0
 chart2      BYTE "J .--- K -.-  L .-.. M --   N -.   O ---  P .--. Q --.- R .-.", 0
+chart3      BYTE "S ...  T -    U ..-  V ...- W .--  X -..- Y -.-- Z --..", 0
+helpMsg     BYTE ". / J = dot   - / K = dash   SPACE = fire   BKSP = clear   ESC = quit", 0
 
 .code
 main PROC
@@ -412,6 +414,16 @@ DrawChart PROC USES edx
     mov  dl, 0
     call Gotoxy
     mov  edx, OFFSET chart2
+    call WriteString
+    mov  dh, FIELD_TOP + FIELD_H + 5
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET chart3
+    call WriteString
+    mov  dh, FIELD_TOP + FIELD_H + 7
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET helpMsg
     call WriteString
     ret
 DrawChart ENDP
