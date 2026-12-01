@@ -31,6 +31,7 @@ hull        DWORD ?
 score       DWORD ?
 bestScore   DWORD 0
 symCount    DWORD ?
+statusPtr   DWORD ?
 codeBuf     BYTE CODE_LEN DUP(0)
 
 morseTable  BYTE ".-",0,0,0,  "-...",0,  "-.-.",0,  "-..",0,0,  ".",0,0,0,0
@@ -51,6 +52,10 @@ hullMsg     BYTE "Hull: ", 0
 scoreMsg    BYTE "   Score: ", 0
 bestMsg     BYTE "   Best: ", 0
 codeMsg     BYTE "Sonar code: ", 0
+blankMsg    BYTE "                ", 0
+hitMsg      BYTE "   DIRECT HIT!  ", 0
+missMsg     BYTE "   NO MATCH     ", 0
+breachMsg   BYTE "   HULL BREACH! ", 0
 
 .code
 main PROC
@@ -96,6 +101,7 @@ ResetGame PROC USES eax ebx esi
     mov  moveDelay, START_DELAY
     mov  hull, START_HULL
     mov  score, 0
+    mov  statusPtr, OFFSET blankMsg
     call ClearCode
     mov  esi, 0
     mov  ebx, 0
@@ -134,6 +140,7 @@ LaneLoop:
     .IF hull > 0
         dec  hull
     .ENDIF
+    mov  statusPtr, OFFSET breachMsg
     call SpawnTorp
 NextLane:
     add  esi, TYPE torpX
@@ -238,8 +245,10 @@ NextLane:
     mov  esi, ebx
     call SpawnTorp
     inc  score
+    mov  statusPtr, OFFSET hitMsg
     jmp  Done
 Miss:
+    mov  statusPtr, OFFSET missMsg
 Done:
     call ClearCode
     ret
@@ -351,6 +360,7 @@ DrawSub PROC USES edx
     call WriteString
     ret
 DrawSub ENDP
+
 DrawStatus PROC USES eax ebx edx
     mov  dh, FIELD_TOP + FIELD_H + 1
     mov  dl, 0
@@ -367,6 +377,8 @@ SymLoop:
     inc  ebx
     cmp  ebx, MAX_SYMS
     jl   SymLoop
+    mov  edx, statusPtr
+    call WriteString
     ret
 DrawStatus ENDP
 
