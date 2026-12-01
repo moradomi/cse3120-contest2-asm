@@ -63,6 +63,7 @@ chart2      BYTE "J .--- K -.-  L .-.. M --   N -.   O ---  P .--. Q --.- R .-."
 chart3      BYTE "S ...  T -    U ..-  V ...- W .--  X -..- Y -.-- Z --..", 0
 helpMsg     BYTE ". / J = dot   - / K = dash   SPACE = fire   BKSP = clear   ESC = quit", 0
 titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
+startMsg    BYTE "Press SPACE to dive, ESC to quit", 0
 
 .code
 main PROC
@@ -75,6 +76,8 @@ main PROC
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
     call Randomize
     call ShowTitle
+    cmp  quitFlag, 1
+    je   Quit
 
 NewGame:
     call Clrscr
@@ -446,9 +449,18 @@ ShowTitle PROC USES eax edx
     call Gotoxy
     mov  edx, OFFSET titleMsg
     call WriteString
+    mov  dh, FIELD_TOP + 10
+    mov  dl, 14
+    call Gotoxy
+    mov  edx, OFFSET startMsg
+    call WriteString
+
 KeyLoop:
     call WaitKey
     .IF al == KEY_SPACE
+        ret
+    .ELSEIF al == KEY_ESC
+        mov  quitFlag, 1
         ret
     .ENDIF
     jmp  KeyLoop
