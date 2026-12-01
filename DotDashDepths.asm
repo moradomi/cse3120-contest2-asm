@@ -50,6 +50,7 @@ subBot      BYTE "  \___/", 0
 hullMsg     BYTE "Hull: ", 0
 scoreMsg    BYTE "   Score: ", 0
 bestMsg     BYTE "   Best: ", 0
+codeMsg     BYTE "Sonar code: ", 0
 
 .code
 main PROC
@@ -325,6 +326,7 @@ RowLoop:
     call WriteString
 
     call DrawSub
+    call DrawStatus
     mov  dh, FIELD_TOP + FIELD_H + 8
     mov  dl, 0
     call Gotoxy
@@ -349,5 +351,23 @@ DrawSub PROC USES edx
     call WriteString
     ret
 DrawSub ENDP
+DrawStatus PROC USES eax ebx edx
+    mov  dh, FIELD_TOP + FIELD_H + 1
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET codeMsg
+    call WriteString
+    mov  ebx, 0
+SymLoop:
+    mov  al, codeBuf[ebx]
+    .IF al == 0
+        mov  al, ' '
+    .ENDIF
+    call WriteChar
+    inc  ebx
+    cmp  ebx, MAX_SYMS
+    jl   SymLoop
+    ret
+DrawStatus ENDP
 
 END main
