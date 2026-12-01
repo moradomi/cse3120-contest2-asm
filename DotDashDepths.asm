@@ -65,6 +65,7 @@ helpMsg     BYTE ". / J = dot   - / K = dash   SPACE = fire   BKSP = clear   ESC
 titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
 introMsg    BYTE "Key the Morse code of a torpedo's letter to sink it", 0
 startMsg    BYTE "Press SPACE to dive, ESC to quit", 0
+overMsg     BYTE "S U B   L O S T", 0
 
 .code
 main PROC
@@ -97,6 +98,9 @@ GameLoop:
     jmp  GameLoop
 
 GameOver:
+    call ShowGameOver
+    cmp  quitFlag, 1
+    jne  NewGame
 
 Quit:
     mov  cursorInfo.bVisible, 1
@@ -472,5 +476,19 @@ KeyLoop:
     .ENDIF
     jmp  KeyLoop
 ShowTitle ENDP
+
+ShowGameOver PROC USES eax edx
+    mov  dh, FIELD_TOP + 4
+    mov  dl, 23
+    call Gotoxy
+    mov  edx, OFFSET overMsg
+    call WriteString
+KeyLoop:
+    call WaitKey
+    .IF al == 'r'
+        ret
+    .ENDIF
+    jmp  KeyLoop
+ShowGameOver ENDP
 
 END main
