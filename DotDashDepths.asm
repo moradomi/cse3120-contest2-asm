@@ -478,11 +478,27 @@ KeyLoop:
 ShowTitle ENDP
 
 ShowGameOver PROC USES eax edx
+    mov  eax, score
+    .IF eax > bestScore
+        mov  bestScore, eax
+    .ENDIF
+
     mov  dh, FIELD_TOP + 4
     mov  dl, 23
     call Gotoxy
     mov  edx, OFFSET overMsg
     call WriteString
+    mov  dh, FIELD_TOP + 6
+    mov  dl, 19
+    call Gotoxy
+    mov  edx, OFFSET scoreMsg
+    call WriteString
+    mov  eax, score
+    call WriteDec
+    mov  edx, OFFSET bestMsg
+    call WriteString
+    mov  eax, bestScore
+    call WriteDec
 KeyLoop:
     call WaitKey
     .IF al == 'r'
