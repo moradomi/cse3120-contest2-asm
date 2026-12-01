@@ -63,6 +63,7 @@ chart2      BYTE "J .--- K -.-  L .-.. M --   N -.   O ---  P .--. Q --.- R .-."
 chart3      BYTE "S ...  T -    U ..-  V ...- W .--  X -..- Y -.-- Z --..", 0
 helpMsg     BYTE ". / J = dot   - / K = dash   SPACE = fire   BKSP = clear   ESC = quit", 0
 titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
+introMsg    BYTE "Key the Morse code of a torpedo's letter to sink it", 0
 startMsg    BYTE "Press SPACE to dive, ESC to quit", 0
 
 .code
@@ -449,11 +450,17 @@ ShowTitle PROC USES eax edx
     call Gotoxy
     mov  edx, OFFSET titleMsg
     call WriteString
+    mov  dh, FIELD_TOP + 8
+    mov  dl, 5
+    call Gotoxy
+    mov  edx, OFFSET introMsg
+    call WriteString
     mov  dh, FIELD_TOP + 10
     mov  dl, 14
     call Gotoxy
     mov  edx, OFFSET startMsg
     call WriteString
+    call DrawChart
 
 KeyLoop:
     call WaitKey
