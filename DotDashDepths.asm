@@ -53,6 +53,7 @@ morseTable  BYTE ".-",0,0,0,  "-...",0,  "-.-.",0,  "-..",0,0,  ".",0,0,0,0
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
+seabedLine  BYTE '|', 5 DUP(" ^ ,)(  .^ ,"), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
 torpSprite  BYTE "<=?", 0
 subTop      BYTE "  __|__", 0
@@ -382,6 +383,8 @@ RowLoop:
     mov  edx, OFFSET rowBuf
     .IF ecx == 0
         mov  edx, OFFSET waveLine
+    .ELSEIF ecx == FIELD_H - 1
+        mov  edx, OFFSET seabedLine
     .ENDIF
     call WriteString
     inc  ecx
