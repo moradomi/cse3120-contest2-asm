@@ -24,8 +24,9 @@ SCREEN_CLR  = lightCyan + (black * 16)
 WATER_CLR   = lightCyan + (blue * 16)
 SURF_CLR    = white + (cyan * 16)
 SHALLOW_CLR = lightCyan + (cyan * 16)
-DEEP_CLR    = lightBlue + (black * 16)
+DEEP_CLR    = lightBlue + (blue * 16)
 BED_CLR     = yellow + (brown * 16)
+WEED_CLR    = lightGreen + (blue * 16)
 SHALLOW_END = 4
 NUM_BUBBLES = 3
 BUBBLE_DELAY = 4
@@ -70,6 +71,7 @@ morseTable  BYTE ".-",0,0,0,  "-...",0,  "-.-.",0,  "-..",0,0,  ".",0,0,0,0
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
+weedLine    BYTE '|', 5 DUP(" )     (  ) "), '|', 0
 seabedLine  BYTE '|', 5 DUP("  .    ,   ."), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
 subTop      BYTE "  __|__", 0
@@ -363,6 +365,8 @@ RowColor PROC
         mov  eax, SHALLOW_CLR
     .ELSEIF ecx < DEEP_START
         mov  eax, WATER_CLR
+    .ELSEIF ecx == FIELD_H - 2
+        mov  eax, WEED_CLR
     .ELSEIF ecx < FIELD_H - 1
         mov  eax, DEEP_CLR
     .ELSE
@@ -409,6 +413,8 @@ RowLoop:
     mov  edx, OFFSET rowBuf
     .IF ecx == 0
         mov  edx, OFFSET waveLine
+    .ELSEIF ecx == FIELD_H - 2
+        mov  edx, OFFSET weedLine
     .ELSEIF ecx == FIELD_H - 1
         mov  edx, OFFSET seabedLine
     .ENDIF
