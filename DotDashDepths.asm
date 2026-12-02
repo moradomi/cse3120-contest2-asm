@@ -59,7 +59,6 @@ rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
 seabedLine  BYTE '|', 5 DUP(" ^ ,)(  .^ ,"), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
-torpSprite  BYTE "<=?", 0
 subTop      BYTE "  __|__", 0
 subMid      BYTE " (o o o)>", 0
 subBot      BYTE "  \___/", 0
@@ -309,16 +308,6 @@ BuildRow PROC USES eax ebx ecx edx esi edi
     cld
     rep  stosb
     pop  ecx
-    sub  ecx, LANE_ROW
-    cmp  ecx, NUM_LANES
-    jae  Done
-    mov  esi, ecx
-    shl  esi, 2
-    mov  ebx, torpX[esi]
-    mov  edx, torpLetter[esi]
-    add  dl, 'A'
-    mov  torpSprite + 2, dl
-Done:
     ret
 BuildRow ENDP
 
