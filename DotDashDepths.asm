@@ -90,6 +90,7 @@ chart1      BYTE "A .-   B -... C -.-. D -..  E .    F ..-. G --.  H .... I ..",
 chart2      BYTE "J .--- K -.-  L .-.. M --   N -.   O ---  P .--. Q --.- R .-.", 0
 chart3      BYTE "S ...  T -    U ..-  V ...- W .--  X -..- Y -.-- Z --..", 0
 helpMsg     BYTE ". / J = dot   - / K = dash   SPACE = fire   BKSP = clear   ESC = quit", 0
+hardHelpMsg BYTE "A-Z = fire at the torpedo with that letter   ESC = quit", 0
 titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
 introMsg    BYTE "Key the Morse code of a torpedo's letter to sink it", 0
 startMsg    BYTE "Press E for easy, H for hard, ESC to quit", 0
@@ -453,6 +454,8 @@ RowLoop:
     call DrawStatus
     .IF hardMode == 0
         call DrawChart
+    .ELSE
+        call DrawHardHelp
     .ENDIF
 
     mov  dh, FIELD_TOP + FIELD_H + 8
@@ -598,6 +601,17 @@ DrawChart PROC USES eax edx
     call SetTextColor
     ret
 DrawChart ENDP
+
+DrawHardHelp PROC USES eax edx
+    mov  dh, FIELD_TOP + FIELD_H + 7
+    mov  dl, 0
+    call Gotoxy
+    mov  eax, HELP_CLR
+    call SetTextColor
+    mov  edx, OFFSET hardHelpMsg
+    call WriteString
+    ret
+DrawHardHelp ENDP
 
 WaitKey PROC USES ebx edx
 Wait1:
