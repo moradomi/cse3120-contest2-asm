@@ -20,6 +20,7 @@ START_HULL  = 3
 START_DELAY = 6
 MIN_DELAY   = 2
 SPEED_STEP  = 5
+SCREEN_CLR  = lightCyan + (black * 16)
 WATER_CLR   = lightCyan + (blue * 16)
 SURF_CLR    = white + (cyan * 16)
 SHALLOW_CLR = lightCyan + (cyan * 16)
@@ -96,7 +97,7 @@ main PROC
     call GetTextColor
     movzx eax, al
     mov  oldColor, eax
-    mov  eax, WATER_CLR
+    mov  eax, SCREEN_CLR
     call SetTextColor
     INVOKE GetStdHandle, STD_OUTPUT_HANDLE
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
@@ -106,7 +107,7 @@ main PROC
     je   Quit
 
 NewGame:
-    mov  eax, WATER_CLR
+    mov  eax, SCREEN_CLR
     call SetTextColor
     call Clrscr
     call ResetGame
@@ -145,7 +146,7 @@ ResetGame PROC USES eax ebx esi
     mov  hull, START_HULL
     mov  score, 0
     mov  statusPtr, OFFSET blankMsg
-    mov  statusClr, WATER_CLR
+    mov  statusClr, SCREEN_CLR
     call ClearCode
     mov  esi, 0
     mov  ebx, 0
@@ -504,7 +505,7 @@ BubbleLoop:
 DrawBubbles ENDP
 
 DrawStatus PROC USES eax ebx edx
-    mov  eax, WATER_CLR
+    mov  eax, SCREEN_CLR
     call SetTextColor
     mov  dh, FIELD_TOP + FIELD_H + 1
     mov  dl, 0
@@ -531,7 +532,7 @@ SymLoop:
 DrawStatus ENDP
 
 DrawChart PROC USES eax edx
-    mov  eax, WATER_CLR
+    mov  eax, SCREEN_CLR
     call SetTextColor
     mov  dh, FIELD_TOP + FIELD_H + 3
     mov  dl, 0
@@ -555,7 +556,7 @@ DrawChart PROC USES eax edx
     call SetTextColor
     mov  edx, OFFSET helpMsg
     call WriteString
-    mov  eax, WATER_CLR
+    mov  eax, SCREEN_CLR
     call SetTextColor
     ret
 DrawChart ENDP
@@ -593,7 +594,7 @@ ShowTitle PROC USES eax edx
     call SetTextColor
     mov  edx, OFFSET titleMsg
     call WriteString
-    mov  eax, WATER_CLR
+    mov  eax, SCREEN_CLR
     call SetTextColor
     mov  dh, FIELD_TOP + 8
     mov  dl, 5
