@@ -30,6 +30,7 @@ DEEP_START  = 9
 BORDER_CLR  = lightBlue + (blue * 16)
 HUD_CLR     = white + (blue * 16)
 SUB_CLR     = yellow + (blue * 16)
+TORP_CLR    = lightRed + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -444,6 +445,12 @@ LaneLoop:
         mov  dl, bl
         inc  dl
         call Gotoxy
+        mov  eax, TORP_CLR
+        call SetTextColor
+        mov  al, '<'
+        call WriteChar
+        mov  al, '='
+        call WriteChar
     .ENDIF
     inc  dh
     add  esi, TYPE torpX
