@@ -26,6 +26,8 @@ SHALLOW_CLR = lightCyan + (cyan * 16)
 DEEP_CLR    = lightBlue + (black * 16)
 BED_CLR     = lightGreen + (black * 16)
 SHALLOW_END = 4
+NUM_BUBBLES = 3
+BUBBLE_DELAY = 4
 DEEP_START  = 9
 BORDER_CLR  = lightBlue + (blue * 16)
 HUD_CLR     = white + (blue * 16)
@@ -40,6 +42,9 @@ cursorInfo  CONSOLE_CURSOR_INFO <25, 0>
 torpX       SDWORD NUM_LANES DUP(?)
 torpLetter  DWORD NUM_LANES DUP(?)
 moveTimer   DWORD ?
+bubbleX     DWORD NUM_BUBBLES DUP(?)
+bubbleY     DWORD NUM_BUBBLES DUP(?)
+bubbleTimer DWORD ?
 moveDelay   DWORD ?
 hull        DWORD ?
 score       DWORD ?
@@ -156,6 +161,15 @@ SpawnTorp PROC USES eax
     mov  torpLetter[esi], eax
     ret
 SpawnTorp ENDP
+
+SpawnBubble PROC USES eax
+    mov  eax, 3
+    call RandomRange
+    add  eax, 4
+    mov  bubbleX[esi], eax
+    mov  bubbleY[esi], LANE_ROW - 1
+    ret
+SpawnBubble ENDP
 
 UpdateTorps PROC USES eax esi
     inc  moveTimer
