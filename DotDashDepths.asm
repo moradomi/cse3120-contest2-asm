@@ -38,6 +38,7 @@ HIT_CLR     = lightGreen + (blue * 16)
 MISS_CLR    = yellow + (blue * 16)
 HELP_CLR    = lightGray + (blue * 16)
 TITLE_CLR   = yellow + (blue * 16)
+LOST_CLR    = lightRed + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -626,8 +627,12 @@ ShowGameOver PROC USES eax edx
     mov  dh, FIELD_TOP + 4
     mov  dl, 23
     call Gotoxy
+    mov  eax, LOST_CLR
+    call SetTextColor
     mov  edx, OFFSET overMsg
     call WriteString
+    mov  eax, HUD_CLR
+    call SetTextColor
     mov  dh, FIELD_TOP + 6
     mov  dl, 19
     call Gotoxy
