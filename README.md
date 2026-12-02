@@ -9,14 +9,20 @@ Key that letter in Morse code and fire to sink it before it reaches your hull.
 The reference chart below the field shows the code for every letter.
 Every 5 hits the torpedoes speed up. After three hull breaches the sub is lost.
 
+## Modes
+
+- Easy (E on the title screen): each torpedo shows its letter and you key the Morse code. The chart is shown.
+- Hard (H on the title screen): each torpedo shows its Morse code and you type the letter. The chart is hidden.
+
 ## Controls
 
-- `.` or `J`: dot
-- `-` or `K`: dash
-- SPACE or ENTER: fire the keyed code
-- BACKSPACE: clear the code
+- `.` or `J`: dot (easy)
+- `-` or `K`: dash (easy)
+- SPACE or ENTER: fire the keyed code (easy)
+- BACKSPACE: clear the code (easy)
+- `A` to `Z`: fire at the torpedo with that letter (hard)
 - ESC: quit
-- R: dive again after the sub is lost
+- R: go back to the title screen after the sub is lost
 
 ## Build
 
