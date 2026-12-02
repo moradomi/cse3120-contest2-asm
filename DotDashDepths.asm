@@ -570,6 +570,21 @@ WaitKey ENDP
 
 ShowTitle PROC USES eax edx
     call Clrscr
+    mov  eax, SURF_CLR
+    call SetTextColor
+    mov  dh, FIELD_TOP
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET waveLine
+    call WriteString
+    mov  eax, BED_CLR
+    call SetTextColor
+    mov  dh, FIELD_TOP + FIELD_H - 1
+    mov  dl, 0
+    call Gotoxy
+    mov  edx, OFFSET seabedLine
+    call WriteString
+    call DrawSub
     mov  dh, FIELD_TOP + 5
     mov  dl, 16
     call Gotoxy
