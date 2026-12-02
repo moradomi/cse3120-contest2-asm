@@ -25,7 +25,7 @@ WATER_CLR   = lightCyan + (blue * 16)
 SURF_CLR    = white + (cyan * 16)
 SHALLOW_CLR = lightCyan + (cyan * 16)
 DEEP_CLR    = lightBlue + (black * 16)
-BED_CLR     = lightGreen + (black * 16)
+BED_CLR     = yellow + (brown * 16)
 SHALLOW_END = 4
 NUM_BUBBLES = 3
 BUBBLE_DELAY = 4
@@ -70,7 +70,7 @@ morseTable  BYTE ".-",0,0,0,  "-...",0,  "-.-.",0,  "-..",0,0,  ".",0,0,0,0
 
 rowBuf      BYTE '|', FIELD_W DUP(' '), '|', 0
 waveLine    BYTE '|', FIELD_W DUP('~'), '|', 0
-seabedLine  BYTE '|', 5 DUP(" ^ ,)(  .^ ,"), '|', 0
+seabedLine  BYTE '|', 5 DUP("  .    ,   ."), '|', 0
 borderLine  BYTE '+', FIELD_W DUP('-'), '+', 0
 subTop      BYTE "  __|__", 0
 subMid      BYTE " (o o o)>", 0
