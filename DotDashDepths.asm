@@ -31,6 +31,7 @@ BORDER_CLR  = lightBlue + (blue * 16)
 HUD_CLR     = white + (blue * 16)
 SUB_CLR     = yellow + (blue * 16)
 TORP_CLR    = lightRed + (blue * 16)
+LETTER_CLR  = white + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -450,6 +451,11 @@ LaneLoop:
         mov  al, '<'
         call WriteChar
         mov  al, '='
+        call WriteChar
+        mov  eax, LETTER_CLR
+        call SetTextColor
+        mov  eax, torpLetter[esi]
+        add  al, 'A'
         call WriteChar
     .ENDIF
     inc  dh
