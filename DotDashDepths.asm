@@ -480,12 +480,16 @@ DrawSub PROC USES eax edx
     ret
 DrawSub ENDP
 
-DrawTorps PROC USES eax ebx edx esi
+DrawTorps PROC USES eax ebx ecx edx esi
     mov  esi, 0
+    mov  ecx, FIELD_W - 2
+    .IF hardMode == 1
+        mov  ecx, FIELD_W - 5
+    .ENDIF
     mov  dh, FIELD_TOP + LANE_ROW
 LaneLoop:
     mov  ebx, torpX[esi]
-    .IF ebx < FIELD_W - 2
+    .IF ebx < ecx
         mov  dl, bl
         inc  dl
         call Gotoxy
