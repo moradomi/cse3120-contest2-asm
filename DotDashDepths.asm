@@ -300,17 +300,6 @@ Done:
     ret
 SpeedUp ENDP
 
-BuildRow PROC USES eax ebx ecx edx esi edi
-    mov  edi, OFFSET rowBuf + 1
-    push ecx
-    mov  ecx, FIELD_W
-    mov  al, ' '
-    cld
-    rep  stosb
-    pop  ecx
-    ret
-BuildRow ENDP
-
 RowColor PROC
     .IF ecx == 0
         mov  eax, SURF_CLR
@@ -355,7 +344,6 @@ DrawFrame PROC USES eax ecx edx
 
     mov  ecx, 0
 RowLoop:
-    call BuildRow
     mov  dh, cl
     add  dh, FIELD_TOP
     mov  dl, 0
