@@ -415,6 +415,7 @@ RowLoop:
 
     call DrawSub
     call DrawTorps
+    call DrawBubbles
     call DrawStatus
     call DrawChart
 
@@ -472,6 +473,25 @@ LaneLoop:
     jl   LaneLoop
     ret
 DrawTorps ENDP
+
+DrawBubbles PROC USES eax ecx edx esi
+    mov  esi, 0
+BubbleLoop:
+    mov  ecx, bubbleY[esi]
+    mov  edx, bubbleX[esi]
+    mov  dh, cl
+    add  dh, FIELD_TOP
+    call Gotoxy
+    call RowColor
+    or   eax, white
+    call SetTextColor
+    mov  al, 'o'
+    call WriteChar
+    add  esi, TYPE bubbleX
+    cmp  esi, SIZEOF bubbleX
+    jl   BubbleLoop
+    ret
+DrawBubbles ENDP
 
 DrawStatus PROC USES eax ebx edx
     mov  dh, FIELD_TOP + FIELD_H + 1
