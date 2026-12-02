@@ -502,8 +502,17 @@ LaneLoop:
         mov  eax, LETTER_CLR
         call SetTextColor
         mov  eax, torpLetter[esi]
-        add  al, 'A'
-        call WriteChar
+        .IF hardMode == 1
+            push edx
+            mov  edx, eax
+            imul edx, CODE_LEN
+            add  edx, OFFSET morseTable
+            call WriteString
+            pop  edx
+        .ELSE
+            add  al, 'A'
+            call WriteChar
+        .ENDIF
     .ENDIF
     inc  dh
     add  esi, TYPE torpX
