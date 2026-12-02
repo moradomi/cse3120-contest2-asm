@@ -110,6 +110,7 @@ GameLoop:
     cmp  quitFlag, 1
     je   Quit
     call UpdateTorps
+    call UpdateBubbles
     call DrawFrame
     cmp  hull, 0
     je   GameOver
@@ -204,6 +205,25 @@ NextLane:
 Done:
     ret
 UpdateTorps ENDP
+
+UpdateBubbles PROC USES esi
+    inc  bubbleTimer
+    cmp  bubbleTimer, BUBBLE_DELAY
+    jl   Done
+    mov  bubbleTimer, 0
+    mov  esi, 0
+BubbleLoop:
+    dec  bubbleY[esi]
+    cmp  bubbleY[esi], 1
+    jge  NextBubble
+    call SpawnBubble
+NextBubble:
+    add  esi, TYPE bubbleX
+    cmp  esi, SIZEOF bubbleX
+    jl   BubbleLoop
+Done:
+    ret
+UpdateBubbles ENDP
 
 HandleInput PROC USES eax
 NextKey:
