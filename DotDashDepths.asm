@@ -30,16 +30,17 @@ SHALLOW_END = 4
 NUM_BUBBLES = 3
 BUBBLE_DELAY = 4
 DEEP_START  = 9
-BORDER_CLR  = lightBlue + (blue * 16)
-HUD_CLR     = white + (blue * 16)
+BORDER_CLR  = lightBlue + (black * 16)
+HUD_CLR     = white + (black * 16)
 SUB_CLR     = yellow + (blue * 16)
 TORP_CLR    = lightRed + (blue * 16)
 LETTER_CLR  = white + (blue * 16)
-HIT_CLR     = lightGreen + (blue * 16)
-MISS_CLR    = yellow + (blue * 16)
-HELP_CLR    = lightGray + (blue * 16)
-TITLE_CLR   = yellow + (blue * 16)
-LOST_CLR    = lightRed + (blue * 16)
+HIT_CLR     = lightGreen + (black * 16)
+MISS_CLR    = yellow + (black * 16)
+HELP_CLR    = lightGray + (black * 16)
+TITLE_CLR   = yellow + (black * 16)
+LOST_CLR    = lightRed + (black * 16)
+CODE_CLR    = white + (black * 16)
 
 .data
 quitFlag    DWORD 0
@@ -205,7 +206,7 @@ LaneLoop:
         dec  hull
     .ENDIF
     mov  statusPtr, OFFSET breachMsg
-    mov  statusClr, TORP_CLR
+    mov  statusClr, LOST_CLR
     call SpawnTorp
 NextLane:
     add  esi, TYPE torpX
@@ -512,7 +513,7 @@ DrawStatus PROC USES eax ebx edx
     call Gotoxy
     mov  edx, OFFSET codeMsg
     call WriteString
-    mov  eax, LETTER_CLR
+    mov  eax, CODE_CLR
     call SetTextColor
     mov  ebx, 0
 SymLoop:
