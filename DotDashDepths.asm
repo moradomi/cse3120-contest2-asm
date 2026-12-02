@@ -593,7 +593,6 @@ ShowTitle PROC USES eax edx
     call Gotoxy
     mov  edx, OFFSET seabedLine
     call WriteString
-    call DrawSub
     mov  dh, FIELD_TOP + 5
     mov  dl, 16
     call Gotoxy
