@@ -404,6 +404,7 @@ RowLoop:
     call WriteString
 
     call DrawSub
+    call DrawTorps
     call DrawStatus
     call DrawChart
 
@@ -433,6 +434,23 @@ DrawSub PROC USES eax edx
     call WriteString
     ret
 DrawSub ENDP
+
+DrawTorps PROC USES eax ebx edx esi
+    mov  esi, 0
+    mov  dh, FIELD_TOP + LANE_ROW
+LaneLoop:
+    mov  ebx, torpX[esi]
+    .IF ebx < FIELD_W - 2
+        mov  dl, bl
+        inc  dl
+        call Gotoxy
+    .ENDIF
+    inc  dh
+    add  esi, TYPE torpX
+    cmp  esi, SIZEOF torpX
+    jl   LaneLoop
+    ret
+DrawTorps ENDP
 
 DrawStatus PROC USES eax ebx edx
     mov  dh, FIELD_TOP + FIELD_H + 1
