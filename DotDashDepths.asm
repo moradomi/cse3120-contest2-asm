@@ -28,6 +28,8 @@ BED_CLR     = lightGreen + (black * 16)
 SHALLOW_END = 4
 DEEP_START  = 9
 BORDER_CLR  = lightBlue + (blue * 16)
+HUD_CLR     = white + (blue * 16)
+SUB_CLR     = yellow + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -347,6 +349,8 @@ RowColor PROC
 RowColor ENDP
 
 DrawFrame PROC USES eax ecx edx
+    mov  eax, HUD_CLR
+    call SetTextColor
     mov  dh, 0
     mov  dl, 0
     call Gotoxy
@@ -409,7 +413,9 @@ RowLoop:
     ret
 DrawFrame ENDP
 
-DrawSub PROC USES edx
+DrawSub PROC USES eax edx
+    mov  eax, SUB_CLR
+    call SetTextColor
     mov  dh, FIELD_TOP + LANE_ROW
     mov  dl, 1
     call Gotoxy
