@@ -148,6 +148,16 @@ LaneLoop:
     add  esi, TYPE torpX
     cmp  esi, SIZEOF torpX
     jl   LaneLoop
+    mov  bubbleTimer, 0
+    mov  esi, 0
+BubbleLoop:
+    call SpawnBubble
+    mov  eax, esi
+    shr  eax, 2
+    sub  bubbleY[esi], eax
+    add  esi, TYPE bubbleX
+    cmp  esi, SIZEOF bubbleX
+    jl   BubbleLoop
     ret
 ResetGame ENDP
 
