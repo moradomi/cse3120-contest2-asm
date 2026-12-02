@@ -25,6 +25,8 @@ SURF_CLR    = white + (cyan * 16)
 SHALLOW_CLR = lightCyan + (cyan * 16)
 DEEP_CLR    = lightBlue + (black * 16)
 BED_CLR     = lightGreen + (black * 16)
+SHALLOW_END = 4
+DEEP_START  = 9
 
 .data
 quitFlag    DWORD 0
@@ -326,6 +328,21 @@ NextChar:
 Done:
     ret
 BuildRow ENDP
+
+RowColor PROC
+    .IF ecx == 0
+        mov  eax, SURF_CLR
+    .ELSEIF ecx < SHALLOW_END
+        mov  eax, SHALLOW_CLR
+    .ELSEIF ecx < DEEP_START
+        mov  eax, WATER_CLR
+    .ELSEIF ecx < FIELD_H - 1
+        mov  eax, DEEP_CLR
+    .ELSE
+        mov  eax, BED_CLR
+    .ENDIF
+    ret
+RowColor ENDP
 
 DrawFrame PROC USES eax ecx edx
     mov  dh, 0
