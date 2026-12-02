@@ -244,6 +244,8 @@ NextKey:
     jz   Done
     .IF al == KEY_ESC
         mov  quitFlag, 1
+    .ELSEIF hardMode == 1
+        call HardKey
     .ELSEIF al == '.'
         call AddSymbol
     .ELSEIF al == 'j'
@@ -273,6 +275,18 @@ NextKey:
 Done:
     ret
 HandleInput ENDP
+
+HardKey PROC USES eax
+    .IF al >= 'a' && al <= 'z'
+        and  al, 11011111b
+    .ENDIF
+    .IF al >= 'A' && al <= 'Z'
+        movzx eax, al
+        sub  eax, 'A'
+        call FireCode
+    .ENDIF
+    ret
+HardKey ENDP
 
 AddSymbol PROC USES ebx
     mov  ebx, symCount
