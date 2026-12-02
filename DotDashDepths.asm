@@ -261,8 +261,10 @@ NextKey:
         mov  al, '-'
         call AddSymbol
     .ELSEIF al == KEY_SPACE
+        call LookupCode
         call FireCode
     .ELSEIF al == KEY_ENTER
+        call LookupCode
         call FireCode
     .ELSEIF al == KEY_BACK
         call ClearCode
@@ -313,7 +315,6 @@ Found:
 LookupCode ENDP
 
 FireCode PROC USES eax ebx ecx esi
-    call LookupCode
     mov  ebx, -1
     mov  ecx, FIELD_W
     mov  esi, 0
