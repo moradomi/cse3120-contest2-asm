@@ -27,6 +27,7 @@ DEEP_CLR    = lightBlue + (black * 16)
 BED_CLR     = lightGreen + (black * 16)
 SHALLOW_END = 4
 DEEP_START  = 9
+BORDER_CLR  = lightBlue + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -361,6 +362,8 @@ DrawFrame PROC USES eax ecx edx
     mov  eax, bestScore
     call WriteDec
 
+    mov  eax, BORDER_CLR
+    call SetTextColor
     mov  dh, FIELD_TOP - 1
     mov  dl, 0
     call Gotoxy
@@ -374,6 +377,8 @@ RowLoop:
     add  dh, FIELD_TOP
     mov  dl, 0
     call Gotoxy
+    call RowColor
+    call SetTextColor
     mov  edx, OFFSET rowBuf
     .IF ecx == 0
         mov  edx, OFFSET waveLine
@@ -383,6 +388,8 @@ RowLoop:
     cmp  ecx, FIELD_H
     jl   RowLoop
 
+    mov  eax, BORDER_CLR
+    call SetTextColor
     mov  dh, FIELD_TOP + FIELD_H
     mov  dl, 0
     call Gotoxy
