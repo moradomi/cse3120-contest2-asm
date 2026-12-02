@@ -61,6 +61,7 @@ symCount    DWORD ?
 statusPtr   DWORD ?
 statusClr   DWORD ?
 codeBuf     BYTE CODE_LEN DUP(0)
+hardMode    DWORD 0
 
 morseTable  BYTE ".-",0,0,0,  "-...",0,  "-.-.",0,  "-..",0,0,  ".",0,0,0,0
             BYTE "..-.",0,  "--.",0,0,  "....",0,  "..",0,0,0,  ".---",0
@@ -91,7 +92,7 @@ chart3      BYTE "S ...  T -    U ..-  V ...- W .--  X -..- Y -.-- Z --..", 0
 helpMsg     BYTE ". / J = dot   - / K = dash   SPACE = fire   BKSP = clear   ESC = quit", 0
 titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
 introMsg    BYTE "Key the Morse code of a torpedo's letter to sink it", 0
-startMsg    BYTE "Press SPACE to dive, ESC to quit", 0
+startMsg    BYTE "Press E for easy, H for hard, ESC to quit", 0
 overMsg     BYTE "S U B   L O S T", 0
 againMsg    BYTE "R = dive again     ESC = quit", 0
 
@@ -608,7 +609,7 @@ ShowTitle PROC USES eax edx
     mov  edx, OFFSET introMsg
     call WriteString
     mov  dh, FIELD_TOP + 10
-    mov  dl, 14
+    mov  dl, 10
     call Gotoxy
     mov  edx, OFFSET startMsg
     call WriteString
@@ -616,7 +617,11 @@ ShowTitle PROC USES eax edx
 
 KeyLoop:
     call WaitKey
-    .IF al == KEY_SPACE
+    .IF al == 'e' || al == 'E'
+        mov  hardMode, 0
+        ret
+    .ELSEIF al == 'h' || al == 'H'
+        mov  hardMode, 1
         ret
     .ELSEIF al == KEY_ESC
         mov  quitFlag, 1
