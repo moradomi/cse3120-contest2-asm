@@ -501,11 +501,15 @@ BubbleLoop:
 DrawBubbles ENDP
 
 DrawStatus PROC USES eax ebx edx
+    mov  eax, WATER_CLR
+    call SetTextColor
     mov  dh, FIELD_TOP + FIELD_H + 1
     mov  dl, 0
     call Gotoxy
     mov  edx, OFFSET codeMsg
     call WriteString
+    mov  eax, LETTER_CLR
+    call SetTextColor
     mov  ebx, 0
 SymLoop:
     mov  al, codeBuf[ebx]
