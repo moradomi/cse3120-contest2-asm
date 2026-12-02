@@ -95,7 +95,7 @@ titleMsg    BYTE "D O T   D A S H   D E P T H S", 0
 introMsg    BYTE "Key the Morse code of a torpedo's letter to sink it", 0
 startMsg    BYTE "Press E for easy, H for hard, ESC to quit", 0
 overMsg     BYTE "S U B   L O S T", 0
-againMsg    BYTE "R = dive again     ESC = quit", 0
+againMsg    BYTE "R = pick a mode    ESC = quit", 0
 
 .code
 main PROC
@@ -107,6 +107,7 @@ main PROC
     INVOKE GetStdHandle, STD_OUTPUT_HANDLE
     INVOKE SetConsoleCursorInfo, eax, ADDR cursorInfo
     call Randomize
+TitleScreen:
     call ShowTitle
     cmp  quitFlag, 1
     je   Quit
@@ -133,7 +134,7 @@ GameLoop:
 GameOver:
     call ShowGameOver
     cmp  quitFlag, 1
-    jne  NewGame
+    jne  TitleScreen
 
 Quit:
     mov  cursorInfo.bVisible, 1
