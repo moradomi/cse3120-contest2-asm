@@ -36,6 +36,7 @@ TORP_CLR    = lightRed + (blue * 16)
 LETTER_CLR  = white + (blue * 16)
 HIT_CLR     = lightGreen + (blue * 16)
 MISS_CLR    = yellow + (blue * 16)
+HELP_CLR    = lightGray + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -527,7 +528,9 @@ SymLoop:
     ret
 DrawStatus ENDP
 
-DrawChart PROC USES edx
+DrawChart PROC USES eax edx
+    mov  eax, WATER_CLR
+    call SetTextColor
     mov  dh, FIELD_TOP + FIELD_H + 3
     mov  dl, 0
     call Gotoxy
@@ -546,8 +549,12 @@ DrawChart PROC USES edx
     mov  dh, FIELD_TOP + FIELD_H + 7
     mov  dl, 0
     call Gotoxy
+    mov  eax, HELP_CLR
+    call SetTextColor
     mov  edx, OFFSET helpMsg
     call WriteString
+    mov  eax, WATER_CLR
+    call SetTextColor
     ret
 DrawChart ENDP
 
