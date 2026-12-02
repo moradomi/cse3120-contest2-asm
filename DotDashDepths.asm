@@ -451,7 +451,9 @@ RowLoop:
     call DrawTorps
     call DrawBubbles
     call DrawStatus
-    call DrawChart
+    .IF hardMode == 0
+        call DrawChart
+    .ENDIF
 
     mov  dh, FIELD_TOP + FIELD_H + 8
     mov  dl, 0
