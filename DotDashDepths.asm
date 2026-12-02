@@ -34,6 +34,8 @@ HUD_CLR     = white + (blue * 16)
 SUB_CLR     = yellow + (blue * 16)
 TORP_CLR    = lightRed + (blue * 16)
 LETTER_CLR  = white + (blue * 16)
+HIT_CLR     = lightGreen + (blue * 16)
+MISS_CLR    = yellow + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -51,6 +53,7 @@ score       DWORD ?
 bestScore   DWORD 0
 symCount    DWORD ?
 statusPtr   DWORD ?
+statusClr   DWORD ?
 codeBuf     BYTE CODE_LEN DUP(0)
 
 morseTable  BYTE ".-",0,0,0,  "-...",0,  "-.-.",0,  "-..",0,0,  ".",0,0,0,0
@@ -139,6 +142,7 @@ ResetGame PROC USES eax ebx esi
     mov  hull, START_HULL
     mov  score, 0
     mov  statusPtr, OFFSET blankMsg
+    mov  statusClr, WATER_CLR
     call ClearCode
     mov  esi, 0
     mov  ebx, 0
@@ -197,6 +201,7 @@ LaneLoop:
         dec  hull
     .ENDIF
     mov  statusPtr, OFFSET breachMsg
+    mov  statusClr, TORP_CLR
     call SpawnTorp
 NextLane:
     add  esi, TYPE torpX
@@ -322,9 +327,11 @@ NextLane:
     inc  score
     call SpeedUp
     mov  statusPtr, OFFSET hitMsg
+    mov  statusClr, HIT_CLR
     jmp  Done
 Miss:
     mov  statusPtr, OFFSET missMsg
+    mov  statusClr, MISS_CLR
 Done:
     call ClearCode
     ret
@@ -509,6 +516,8 @@ SymLoop:
     inc  ebx
     cmp  ebx, MAX_SYMS
     jl   SymLoop
+    mov  eax, statusClr
+    call SetTextColor
     mov  edx, statusPtr
     call WriteString
     ret
