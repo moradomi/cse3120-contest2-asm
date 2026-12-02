@@ -37,6 +37,7 @@ LETTER_CLR  = white + (blue * 16)
 HIT_CLR     = lightGreen + (blue * 16)
 MISS_CLR    = yellow + (blue * 16)
 HELP_CLR    = lightGray + (blue * 16)
+TITLE_CLR   = yellow + (blue * 16)
 
 .data
 quitFlag    DWORD 0
@@ -572,8 +573,12 @@ ShowTitle PROC USES eax edx
     mov  dh, FIELD_TOP + 5
     mov  dl, 16
     call Gotoxy
+    mov  eax, TITLE_CLR
+    call SetTextColor
     mov  edx, OFFSET titleMsg
     call WriteString
+    mov  eax, WATER_CLR
+    call SetTextColor
     mov  dh, FIELD_TOP + 8
     mov  dl, 5
     call Gotoxy
